@@ -1,0 +1,120 @@
+{
+  "baseline_wer": {
+    "the beatles": {
+      "ground_truth_raw": "The Beatles didn\u2019t just change music; they rewired the cultural operating system. Four young musicia",
+      "hypothesis_raw": "Hi. Hi. Wanna hear something about music? Well, let's talk about the Beatles. The Beatles didn't cha",
+      "wer": 0.5,
+      "cer": 0.3982102908277405,
+      "wer_percentage": "50.00%"
+    },
+    "room-3BFXTjxBgFR7": {
+      "ground_truth_raw": "Hello, I am Monika from Stable Money Team. Am I taking to Nishank ji?.\u0906\u092a \u0939\u093f\u0902\u0926\u0940 \u092e\u0947\u0902 \u092c\u093e\u0924 \u0915\u0930 \u0938\u0915\u0924\u0947 \u0939\u0948\u0902 \u0915",
+      "hypothesis_raw": "I am Monica from Stable Money Team. Am I taking to Nishankji? Stable Money Team",
+      "wer": 0.6486486486486487,
+      "cer": 0.5529411764705883,
+      "wer_percentage": "64.86%"
+    },
+    "cricket": {
+      "ground_truth_raw": "Modern cricket has evolved far beyond the days of gentle swing and village greens. Today, internatio",
+      "hypothesis_raw": "Hi. So let me brief you about cricket. Modern cricket has evolved far beyond the days of gentle swin",
+      "wer": 0.2647058823529412,
+      "cer": 0.15570175438596492,
+      "wer_percentage": "26.47%"
+    },
+    "f1": {
+      "ground_truth_raw": "Formula 1 is essentially physics dressed up as warfare. Teams spend hundreds of millions shaving mil",
+      "hypothesis_raw": "Let's move forward upon to formula one. Formula one is essentially physics dressed up as warfare. Te",
+      "wer": 0.39705882352941174,
+      "cer": 0.1797752808988764,
+      "wer_percentage": "39.71%"
+    },
+    "room-SbGzk8snLtK5": {
+      "ground_truth_raw": "Hello, I am Monika from Stable Money Team. Am I talking to nitesh ji?. Yeah. Hello?. Thank you! I se",
+      "hypothesis_raw": "Am I talking to Nitesh g? Yeah. Hello? Thank you. I see that you recently booked a fixed deposit of ",
+      "wer": 0.20576773187840997,
+      "cer": 0.12419165196942974,
+      "wer_percentage": "20.58%"
+    }
+  },
+  "baseline_aggregate": {
+    "total_files": 5,
+    "successful_files": 5,
+    "failed_files": 0,
+    "average_wer": 0.4032362172818823,
+    "average_wer_percentage": "40.32%",
+    "min_wer": 0.20576773187840997,
+    "max_wer": 0.6486486486486487
+  },
+  "enhanced_wer": {
+    "the beatles": {
+      "ground_truth_raw": "The Beatles didn\u2019t just change music; they rewired the cultural operating system. Four young musicia",
+      "hypothesis_raw": "Hi. Hi. Wanna hear something about music? Well, let's talk about the Beatles. The Beatles didn't cha",
+      "wer": 0.5,
+      "cer": 0.4004474272930649,
+      "wer_percentage": "50.00%"
+    },
+    "room-3BFXTjxBgFR7": {
+      "ground_truth_raw": "Hello, I am Monika from Stable Money Team. Am I taking to Nishank ji?.\u0906\u092a \u0939\u093f\u0902\u0926\u0940 \u092e\u0947\u0902 \u092c\u093e\u0924 \u0915\u0930 \u0938\u0915\u0924\u0947 \u0939\u0948\u0902 \u0915",
+      "hypothesis_raw": "I am Monica from Stable Money Team. Am I taking to Nishankji? Stable Money Team",
+      "wer": 0.6486486486486487,
+      "cer": 0.5529411764705883,
+      "wer_percentage": "64.86%"
+    },
+    "cricket": {
+      "ground_truth_raw": "Modern cricket has evolved far beyond the days of gentle swing and village greens. Today, internatio",
+      "hypothesis_raw": "Hi. So let me brief you about cricket. Modern cricket has evolved far beyond the days of gentle swin",
+      "wer": 0.27941176470588236,
+      "cer": 0.1600877192982456,
+      "wer_percentage": "27.94%"
+    },
+    "f1": {
+      "ground_truth_raw": "Formula 1 is essentially physics dressed up as warfare. Teams spend hundreds of millions shaving mil",
+      "hypothesis_raw": "Let's move forward upon to formula one. Formula one is essentially physics dressed up as warfare. Te",
+      "wer": 0.4411764705882353,
+      "cer": 0.19550561797752808,
+      "wer_percentage": "44.12%"
+    }
+  },
+  "enhanced_aggregate": {
+    "total_files": 4,
+    "successful_files": 4,
+    "failed_files": 0,
+    "average_wer": 0.4673092209856916,
+    "average_wer_percentage": "46.73%",
+    "min_wer": 0.27941176470588236,
+    "max_wer": 0.6486486486486487
+  },
+  "comparison": {
+    "files": {
+      "the beatles": {
+        "baseline_wer": 0.5,
+        "enhanced_wer": 0.5,
+        "absolute_improvement": 0.0,
+        "improved": false
+      },
+      "room-3BFXTjxBgFR7": {
+        "baseline_wer": 0.6486486486486487,
+        "enhanced_wer": 0.6486486486486487,
+        "absolute_improvement": 0.0,
+        "improved": false
+      },
+      "cricket": {
+        "baseline_wer": 0.2647058823529412,
+        "enhanced_wer": 0.27941176470588236,
+        "absolute_improvement": -0.01470588235294118,
+        "improved": false
+      },
+      "f1": {
+        "baseline_wer": 0.39705882352941174,
+        "enhanced_wer": 0.4411764705882353,
+        "absolute_improvement": -0.04411764705882354,
+        "improved": false
+      }
+    },
+    "aggregate": {
+      "average_absolute_improvement": -0.01470588235294118,
+      "files_improved": 0,
+      "total_files": 4
+    }
+  }
+}

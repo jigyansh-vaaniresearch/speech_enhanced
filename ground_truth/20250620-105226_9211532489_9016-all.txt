@@ -1,0 +1,22 @@
+Customer:hello 
+Agent:good morning sir, mai veena bol rahi hu work india se
+Customer:ji kahan se?
+Agent:workindia se sir, aapne ek job post kiye tha na back office operations ke liye iski hiring complete hui hai kya?
+Customer:nahi sorry maine aisa kuch bhi nahi kiya tha 
+Agent:sir by name of rohit the na contact person
+Customer:haa haa
+Agent:ok ek na job post hua tha 
+Customer:ek minute hold kariye
+Agent:ok
+Customer:aap kahan se bol rahi hai?
+Agent:workindia se bol rahe hai sir
+Customer:workindia se bol rahe hai
+Agent:ji
+Customer:maam abhi baad mai plan karte hai fir mai aapko lagata hu theek hai maam, yahi number hai aapka?
+Agent:ji mai aapko whatsapp par message karke deti hu sir. kab tak mai call back kar saku, koi specific time?
+Customer:mai aapko two se three days ke baad batata hu theek hai?
+Agent:ok sure sir hum update karte hai
+Customer:ok thank you sir, have a great day.
+
+
+

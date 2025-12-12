@@ -1,0 +1,20 @@
+Customer:hello
+Agent:hello good morning sir 
+Customer:good morning bolo 
+Agent:sir sayyed baat kar raha hu workindia company se
+Customer:boliye 
+Agent:sir workindia portal mai jo aapne job posting ki thi hiring kaisi chal rahi hai, hiring fulfill ho gayi ya abhi bhi running hai sir 
+Customer:sir bakwas hai sir workindia aurangabad location toh ekdum boring hai sir 
+Agent:location? 
+Customer:nashik mai mujhe ache log mila tha us par se par aurangabad location par kuch bhi nahi hai sir 
+Agent:sir agar se aap mere end se aapki job posting karenge toh aapko aurangabad mai bhi mil jayenge sir
+Customer:nahi sir abhi nahi karwana hai sir 
+Agent:kyu sir kya issue kya aa raha hai sir aapko 
+Customer:maine sir local app par ad dekhkar maine karwa liya sir hiring wahan se mujhe acha response mila aur unka fees bhi kam tha 500 hi fees tha monthly
+Agent:credit card sales executive ka requirement hai sir , sir per candidate ka woh shayad charge karte hai right sir?
+Customer:nahi nahi kuch charges nahi tha .candidate ka kuch charges wagera kuch bhi nahi sir. 
+Agent:ok ok ok 
+Customer:wahan se hiring ho gya meri, abhi rahenga toh bataunga mai aapko next month 
+Agent:ok sir no issue , aapko kabhi bhi need pade aap mujhe contact kar lijiye mera WhatsApp ke through se aapko message aajayega. whatsapp number save karlijiye sir, thankyou sir have a nice day
+Customer:ok sir
+

@@ -1,0 +1,814 @@
+2025-12-11 21:58:47,446 - __main__ - INFO - Initializing Speech Enhancement ASR Pipeline...
+2025-12-11 21:58:47,470 - speech_enhancement - INFO - SpeechEnhancer initialized (v2 Direct Poll)
+2025-12-11 21:58:47,470 - speech_enhancement - INFO - Endpoint: https://api.ai-coustics.io/v2/medias
+2025-12-11 21:58:47,471 - wer_calculator - INFO - WERCalculator initialized (case_sensitive=False)
+2025-12-11 21:58:47,471 - __main__ - INFO - Pipeline components initialized
+2025-12-11 21:58:47,471 - __main__ - INFO - 
+ CONFIGURATION
+    
+    PATHS:
+      Base Directory: /datadisk/POC/speech_enhanced_jigyansh
+      Audio Samples: /datadisk/POC/speech_enhanced_jigyansh/stable_money_audio
+      Enhanced Audio: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio
+      Results: /datadisk/POC/speech_enhanced_jigyansh/resultsstablemoney
+      Ground Truth: /datadisk/POC/speech_enhanced_jigyansh/stable_money_groundtruth
+    
+    SPEECH ENHANCEMENT:
+      Model: lark
+      Enhancement Level: 0.75
+    
+    ASR:
+      Model: nova-2
+      Sample Rate: 16000 Hz
+    
+    PROCESSING:
+      Batch Size: 5
+      Timeout: 300s
+      Max Retries: 3
+        
+2025-12-11 21:58:47,471 - __main__ - INFO - Found 2 audio files
+2025-12-11 21:58:47,471 - __main__ - INFO -   - room-3BFXTjxBgFR7.ogg
+2025-12-11 21:58:47,471 - __main__ - INFO -   - room-SbGzk8snLtK5.ogg
+2025-12-11 21:58:47,472 - __main__ - INFO - Loaded 3 ground truth transcriptions
+2025-12-11 21:58:47,472 - __main__ - INFO - 
+======================================================================
+2025-12-11 21:58:47,472 - __main__ - INFO - STEP 1: BASELINE TRANSCRIPTION (Original Audio)
+2025-12-11 21:58:47,472 - __main__ - INFO - ======================================================================
+2025-12-11 21:58:47,472 - asr_pipeline - INFO - ASRPipeline initialized with model: nova-2
+2025-12-11 21:58:47,472 - asr_pipeline - INFO - Starting batch transcription of 2 files
+2025-12-11 21:58:47,472 - asr_pipeline - INFO - Processing 1/2: room-3BFXTjxBgFR7.ogg
+2025-12-11 21:58:47,472 - asr_pipeline - INFO - Transcribing: room-3BFXTjxBgFR7.ogg
+2025-12-11 21:58:58,434 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 21:58:58,441 - asr_pipeline - INFO - Transcription successful: 79 characters
+2025-12-11 21:58:58,942 - asr_pipeline - INFO - Processing 2/2: room-SbGzk8snLtK5.ogg
+2025-12-11 21:58:58,942 - asr_pipeline - INFO - Transcribing: room-SbGzk8snLtK5.ogg
+2025-12-11 21:59:10,195 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 21:59:10,439 - asr_pipeline - INFO - Transcription successful: 6724 characters
+2025-12-11 21:59:10,439 - asr_pipeline - INFO - Batch transcription complete
+2025-12-11 21:59:10,440 - asr_pipeline - INFO - Transcriptions saved to /datadisk/POC/speech_enhanced_jigyansh/resultsstablemoney/baseline_transcriptions.json
+2025-12-11 21:59:10,440 - __main__ - INFO - Baseline transcription complete: 2 files
+2025-12-11 21:59:10,440 - __main__ - INFO - 
+======================================================================
+2025-12-11 21:59:10,440 - __main__ - INFO - STEP 2: SPEECH ENHANCEMENT
+2025-12-11 21:59:10,440 - __main__ - INFO - ======================================================================
+2025-12-11 21:59:10,440 - __main__ - INFO - 
+Enhancing 1/2: room-3BFXTjxBgFR7.ogg
+2025-12-11 21:59:12,352 - speech_enhancement - INFO - Server Response: {'uid': 'b18621c6-6023-478e-beba-08bccbfb4606', 'uploaded_at': '2025-12-11T21:59:11.303668', 'file_name': 'room-3bfxtjxbgfr7.ogg', 'file_size': 569749, 'audio_codec': 'Opus', 'video_codec': None, 'duration': 36707, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 21:59:12,352 - speech_enhancement - INFO - Job ID obtained: b18621c6-6023-478e-beba-08bccbfb4606. Starting polling...
+2025-12-11 21:59:12,352 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/b18621c6-6023-478e-beba-08bccbfb4606/file
+2025-12-11 21:59:12,548 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 21:59:15,916 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 21:59:19,261 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 21:59:22,856 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 21:59:26,201 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 21:59:29,846 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 21:59:33,885 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-11 21:59:34,907 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/room-3BFXTjxBgFR7_enhanced.wav
+2025-12-11 21:59:34,907 - __main__ - INFO - ✓ Enhancement successful: room-3BFXTjxBgFR7_enhanced.wav
+2025-12-11 21:59:34,907 - __main__ - INFO - 
+Enhancing 2/2: room-SbGzk8snLtK5.ogg
+2025-12-11 21:59:37,729 - speech_enhancement - INFO - Server Response: {'uid': '96d24a20-fcd3-4401-8b58-0e6000237620', 'uploaded_at': '2025-12-11T21:59:35.988999', 'file_name': 'room-sbgzk8snltk5.ogg', 'file_size': 8759457, 'audio_codec': 'Opus', 'video_codec': None, 'duration': 538907, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 21:59:37,729 - speech_enhancement - INFO - Job ID obtained: 96d24a20-fcd3-4401-8b58-0e6000237620. Starting polling...
+2025-12-11 21:59:37,730 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/96d24a20-fcd3-4401-8b58-0e6000237620/file
+2025-12-11 21:59:37,860 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 21:59:41,481 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 21:59:44,930 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 21:59:48,273 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 21:59:51,782 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 21:59:55,123 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 21:59:58,545 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:02,228 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:05,591 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:08,943 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:12,366 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:15,744 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:19,224 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:22,604 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:25,948 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:29,286 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:32,693 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:36,154 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:39,500 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:42,855 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:46,196 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:49,594 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:53,010 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:56,347 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:00:59,694 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:01:03,252 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:01:06,645 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:01:10,037 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:01:13,412 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:01:16,855 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:03:13,321 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:05:09,572 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:05:12,572 - speech_enhancement - ERROR - Polling timed out
+2025-12-11 22:05:12,573 - speech_enhancement - ERROR - Error: Polling/Download failed
+2025-12-11 22:05:12,573 - speech_enhancement - WARNING - Retrying in 2s...
+2025-12-11 22:06:19,467 - speech_enhancement - INFO - Server Response: {'uid': 'ca31c917-389f-4aca-9654-a341df075725', 'uploaded_at': '2025-12-11T22:06:17.143569', 'file_name': 'room-sbgzk8snltk5.ogg', 'file_size': 8759457, 'audio_codec': 'Opus', 'video_codec': None, 'duration': 538907, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:06:19,467 - speech_enhancement - INFO - Job ID obtained: ca31c917-389f-4aca-9654-a341df075725. Starting polling...
+2025-12-11 22:06:19,467 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/ca31c917-389f-4aca-9654-a341df075725/file
+2025-12-11 22:06:19,593 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:06:23,223 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:06:26,638 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:06:30,014 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:06:33,364 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:06:36,749 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:06:40,168 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:06:43,580 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:06:47,022 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:06:50,360 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:06:53,725 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:06:57,070 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:07:00,655 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:07:04,049 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:07:07,390 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:07:10,786 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:07:14,353 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:07:17,779 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:07:21,144 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:07:24,620 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:07:28,030 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:07:31,417 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:08:35,573 - __main__ - INFO - Pipeline interrupted by user
+2025-12-11 22:36:35,332 - __main__ - INFO - Initializing Speech Enhancement ASR Pipeline...
+2025-12-11 22:36:35,356 - speech_enhancement - INFO - SpeechEnhancer initialized (v2 Direct Poll)
+2025-12-11 22:36:35,356 - speech_enhancement - INFO - Endpoint: https://api.ai-coustics.io/v2/medias
+2025-12-11 22:36:35,356 - wer_calculator - INFO - WERCalculator initialized (case_sensitive=False)
+2025-12-11 22:36:35,356 - __main__ - INFO - Pipeline components initialized
+2025-12-11 22:36:35,356 - __main__ - INFO - 
+ CONFIGURATION
+    
+    PATHS:
+      Base Directory: /datadisk/POC/speech_enhanced_jigyansh
+      Audio Samples: /datadisk/POC/speech_enhanced_jigyansh/stable_money_audio
+      Enhanced Audio: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio
+      Results: /datadisk/POC/speech_enhanced_jigyansh/resultsstablemoney
+      Ground Truth: /datadisk/POC/speech_enhanced_jigyansh/stable_money_groundtruth
+    
+    SPEECH ENHANCEMENT:
+      Model: lark
+      Enhancement Level: 0.75
+    
+    ASR:
+      Model: nova-2
+      Sample Rate: 16000 Hz
+    
+    PROCESSING:
+      Batch Size: 5
+      Timeout: 300s
+      Max Retries: 3
+        
+2025-12-11 22:36:35,357 - __main__ - INFO - Found 17 audio files
+2025-12-11 22:36:35,357 - __main__ - INFO -   - 01-10679-02.wav
+2025-12-11 22:36:35,357 - __main__ - INFO -   - 02-12280-01.wav
+2025-12-11 22:36:35,357 - __main__ - INFO -   - 01-09011-02.wav
+2025-12-11 22:36:35,357 - __main__ - INFO -   - 02-17793-01.wav
+2025-12-11 22:36:35,357 - __main__ - INFO -   - 01-09190-02.wav
+2025-12-11 22:36:35,357 - __main__ - INFO -   - 01-08967-01.wav
+2025-12-11 22:36:35,357 - __main__ - INFO -   - 02-19188-01.wav
+2025-12-11 22:36:35,357 - __main__ - INFO -   - 01-12109-02.wav
+2025-12-11 22:36:35,357 - __main__ - INFO -   - 02-12317-01.wav
+2025-12-11 22:36:35,357 - __main__ - INFO -   - 02-14267-01.wav
+2025-12-11 22:36:35,357 - __main__ - INFO -   - 02-12235-01.wav
+2025-12-11 22:36:35,358 - __main__ - INFO -   - 01-09599-01.wav
+2025-12-11 22:36:35,358 - __main__ - INFO -   - 02-19803-01.wav
+2025-12-11 22:36:35,358 - __main__ - INFO -   - 02-18724-01.wav
+2025-12-11 22:36:35,358 - __main__ - INFO -   - 02-19776-01.wav
+2025-12-11 22:36:35,358 - __main__ - INFO -   - room-3BFXTjxBgFR7.ogg
+2025-12-11 22:36:35,358 - __main__ - INFO -   - room-SbGzk8snLtK5.ogg
+2025-12-11 22:36:35,359 - __main__ - INFO - Loaded 18 ground truth transcriptions
+2025-12-11 22:36:35,359 - __main__ - INFO - 
+======================================================================
+2025-12-11 22:36:35,359 - __main__ - INFO - STEP 1: BASELINE TRANSCRIPTION (Original Audio)
+2025-12-11 22:36:35,359 - __main__ - INFO - ======================================================================
+2025-12-11 22:36:35,359 - asr_pipeline - INFO - ASRPipeline initialized with model: nova-2
+2025-12-11 22:36:35,359 - asr_pipeline - INFO - Starting batch transcription of 17 files
+2025-12-11 22:36:35,359 - asr_pipeline - INFO - Processing 1/17: 01-08967-01.wav
+2025-12-11 22:36:35,359 - asr_pipeline - INFO - Transcribing: 01-08967-01.wav
+2025-12-11 22:36:36,464 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 22:36:36,467 - asr_pipeline - INFO - Transcription successful: 0 characters
+2025-12-11 22:36:36,967 - asr_pipeline - INFO - Processing 2/17: 01-09011-02.wav
+2025-12-11 22:36:36,968 - asr_pipeline - INFO - Transcribing: 01-09011-02.wav
+2025-12-11 22:36:37,880 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 22:36:37,883 - asr_pipeline - INFO - Transcription successful: 0 characters
+2025-12-11 22:36:38,384 - asr_pipeline - INFO - Processing 3/17: 01-09190-02.wav
+2025-12-11 22:36:38,384 - asr_pipeline - INFO - Transcribing: 01-09190-02.wav
+2025-12-11 22:36:39,999 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 22:36:40,001 - asr_pipeline - INFO - Transcription successful: 0 characters
+2025-12-11 22:36:40,502 - asr_pipeline - INFO - Processing 4/17: 01-09599-01.wav
+2025-12-11 22:36:40,502 - asr_pipeline - INFO - Transcribing: 01-09599-01.wav
+2025-12-11 22:36:41,719 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 22:36:41,721 - asr_pipeline - INFO - Transcription successful: 0 characters
+2025-12-11 22:36:42,221 - asr_pipeline - INFO - Processing 5/17: 01-10679-02.wav
+2025-12-11 22:36:42,221 - asr_pipeline - INFO - Transcribing: 01-10679-02.wav
+2025-12-11 22:36:44,167 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 22:36:44,171 - asr_pipeline - INFO - Transcription successful: 0 characters
+2025-12-11 22:36:44,671 - asr_pipeline - INFO - Processing 6/17: 01-12109-02.wav
+2025-12-11 22:36:44,671 - asr_pipeline - INFO - Transcribing: 01-12109-02.wav
+2025-12-11 22:36:46,299 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 22:36:46,301 - asr_pipeline - INFO - Transcription successful: 0 characters
+2025-12-11 22:36:46,801 - asr_pipeline - INFO - Processing 7/17: 02-12235-01.wav
+2025-12-11 22:36:46,801 - asr_pipeline - INFO - Transcribing: 02-12235-01.wav
+2025-12-11 22:36:47,376 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 22:36:47,378 - asr_pipeline - INFO - Transcription successful: 0 characters
+2025-12-11 22:36:47,879 - asr_pipeline - INFO - Processing 8/17: 02-12280-01.wav
+2025-12-11 22:36:47,879 - asr_pipeline - INFO - Transcribing: 02-12280-01.wav
+2025-12-11 22:36:48,369 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 22:36:48,375 - asr_pipeline - INFO - Transcription successful: 0 characters
+2025-12-11 22:36:48,875 - asr_pipeline - INFO - Processing 9/17: 02-12317-01.wav
+2025-12-11 22:36:48,876 - asr_pipeline - INFO - Transcribing: 02-12317-01.wav
+2025-12-11 22:36:49,367 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 22:36:49,369 - asr_pipeline - INFO - Transcription successful: 0 characters
+2025-12-11 22:36:49,870 - asr_pipeline - INFO - Processing 10/17: 02-14267-01.wav
+2025-12-11 22:36:49,870 - asr_pipeline - INFO - Transcribing: 02-14267-01.wav
+2025-12-11 22:36:50,523 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 22:36:50,525 - asr_pipeline - INFO - Transcription successful: 0 characters
+2025-12-11 22:36:51,026 - asr_pipeline - INFO - Processing 11/17: 02-17793-01.wav
+2025-12-11 22:36:51,026 - asr_pipeline - INFO - Transcribing: 02-17793-01.wav
+2025-12-11 22:36:51,405 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 22:36:51,409 - asr_pipeline - INFO - Transcription successful: 0 characters
+2025-12-11 22:36:51,910 - asr_pipeline - INFO - Processing 12/17: 02-18724-01.wav
+2025-12-11 22:36:51,910 - asr_pipeline - INFO - Transcribing: 02-18724-01.wav
+2025-12-11 22:36:52,821 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 22:36:52,823 - asr_pipeline - INFO - Transcription successful: 0 characters
+2025-12-11 22:36:53,324 - asr_pipeline - INFO - Processing 13/17: 02-19188-01.wav
+2025-12-11 22:36:53,324 - asr_pipeline - INFO - Transcribing: 02-19188-01.wav
+2025-12-11 22:36:53,688 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 22:36:53,690 - asr_pipeline - INFO - Transcription successful: 0 characters
+2025-12-11 22:36:54,190 - asr_pipeline - INFO - Processing 14/17: 02-19776-01.wav
+2025-12-11 22:36:54,191 - asr_pipeline - INFO - Transcribing: 02-19776-01.wav
+2025-12-11 22:36:54,740 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 22:36:54,744 - asr_pipeline - INFO - Transcription successful: 0 characters
+2025-12-11 22:36:55,245 - asr_pipeline - INFO - Processing 15/17: 02-19803-01.wav
+2025-12-11 22:36:55,245 - asr_pipeline - INFO - Transcribing: 02-19803-01.wav
+2025-12-11 22:36:55,706 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 22:36:55,708 - asr_pipeline - INFO - Transcription successful: 0 characters
+2025-12-11 22:36:56,209 - asr_pipeline - INFO - Processing 16/17: room-3BFXTjxBgFR7.ogg
+2025-12-11 22:36:56,209 - asr_pipeline - INFO - Transcribing: room-3BFXTjxBgFR7.ogg
+2025-12-11 22:36:56,594 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 22:36:56,602 - asr_pipeline - INFO - Transcription successful: 79 characters
+2025-12-11 22:36:57,102 - asr_pipeline - INFO - Processing 17/17: room-SbGzk8snLtK5.ogg
+2025-12-11 22:36:57,102 - asr_pipeline - INFO - Transcribing: room-SbGzk8snLtK5.ogg
+2025-12-11 22:37:00,927 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-11 22:37:01,168 - asr_pipeline - INFO - Transcription successful: 6720 characters
+2025-12-11 22:37:01,169 - asr_pipeline - INFO - Batch transcription complete
+2025-12-11 22:37:01,170 - asr_pipeline - INFO - Transcriptions saved to /datadisk/POC/speech_enhanced_jigyansh/resultsstablemoney/baseline_transcriptions.json
+2025-12-11 22:37:01,170 - __main__ - INFO - Baseline transcription complete: 17 files
+2025-12-11 22:37:01,170 - __main__ - INFO - 
+======================================================================
+2025-12-11 22:37:01,170 - __main__ - INFO - STEP 2: SPEECH ENHANCEMENT
+2025-12-11 22:37:01,170 - __main__ - INFO - ======================================================================
+2025-12-11 22:37:01,170 - __main__ - INFO - 
+Enhancing 1/17: 01-08967-01.wav
+2025-12-11 22:37:03,622 - speech_enhancement - INFO - Server Response: {'uid': 'b2073b81-e867-4476-ad27-4c248b72f382', 'uploaded_at': '2025-12-11T22:37:02.084062', 'file_name': '01-08967-01.wav', 'file_size': 561486, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 17544, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:37:03,622 - speech_enhancement - INFO - Job ID obtained: b2073b81-e867-4476-ad27-4c248b72f382. Starting polling...
+2025-12-11 22:37:03,622 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/b2073b81-e867-4476-ad27-4c248b72f382/file
+2025-12-11 22:37:03,904 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:37:07,317 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:40:15,354 - speech_enhancement - WARNING - Polling status: 500 - Waiting...
+2025-12-11 22:40:19,620 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-11 22:40:20,599 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/01-08967-01_enhanced.wav
+2025-12-11 22:40:20,599 - __main__ - INFO - ✓ Enhancement successful: 01-08967-01_enhanced.wav
+2025-12-11 22:40:20,599 - __main__ - INFO - 
+Enhancing 2/17: 01-09011-02.wav
+2025-12-11 22:40:22,207 - speech_enhancement - INFO - Server Response: {'uid': 'aca3b101-65ff-4bd9-91a5-64189b0b91af', 'uploaded_at': '2025-12-11T22:40:21.186430', 'file_name': '01-09011-02.wav', 'file_size': 461230, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 14411, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:40:22,207 - speech_enhancement - INFO - Job ID obtained: aca3b101-65ff-4bd9-91a5-64189b0b91af. Starting polling...
+2025-12-11 22:40:22,207 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/aca3b101-65ff-4bd9-91a5-64189b0b91af/file
+2025-12-11 22:40:22,354 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:40:25,870 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:40:29,509 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:40:33,031 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:40:36,423 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:40:39,829 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:40:43,643 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:40:47,263 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:40:51,730 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-11 22:40:53,220 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/01-09011-02_enhanced.wav
+2025-12-11 22:40:53,220 - __main__ - INFO - ✓ Enhancement successful: 01-09011-02_enhanced.wav
+2025-12-11 22:40:53,220 - __main__ - INFO - 
+Enhancing 3/17: 01-09190-02.wav
+2025-12-11 22:40:55,244 - speech_enhancement - INFO - Server Response: {'uid': '32d73376-f456-4a2b-9352-6f2f47786e78', 'uploaded_at': '2025-12-11T22:40:53.871439', 'file_name': '01-09190-02.wav', 'file_size': 383278, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 11975, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:40:55,244 - speech_enhancement - INFO - Job ID obtained: 32d73376-f456-4a2b-9352-6f2f47786e78. Starting polling...
+2025-12-11 22:40:55,244 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/32d73376-f456-4a2b-9352-6f2f47786e78/file
+2025-12-11 22:40:55,391 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:40:59,251 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:41:03,705 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-11 22:41:04,892 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/01-09190-02_enhanced.wav
+2025-12-11 22:41:04,892 - __main__ - INFO - ✓ Enhancement successful: 01-09190-02_enhanced.wav
+2025-12-11 22:41:04,892 - __main__ - INFO - 
+Enhancing 4/17: 01-09599-01.wav
+2025-12-11 22:41:06,738 - speech_enhancement - INFO - Server Response: {'uid': '50ae3f5e-4494-4ff2-b6d8-f45e8c43e177', 'uploaded_at': '2025-12-11T22:41:05.524785', 'file_name': '01-09599-01.wav', 'file_size': 383630, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 11986, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:41:06,739 - speech_enhancement - INFO - Job ID obtained: 50ae3f5e-4494-4ff2-b6d8-f45e8c43e177. Starting polling...
+2025-12-11 22:41:06,739 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/50ae3f5e-4494-4ff2-b6d8-f45e8c43e177/file
+2025-12-11 22:41:06,871 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:41:10,419 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:41:14,513 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-11 22:41:15,250 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/01-09599-01_enhanced.wav
+2025-12-11 22:41:15,250 - __main__ - INFO - ✓ Enhancement successful: 01-09599-01_enhanced.wav
+2025-12-11 22:41:15,250 - __main__ - INFO - 
+Enhancing 5/17: 01-10679-02.wav
+2025-12-11 22:41:17,163 - speech_enhancement - INFO - Server Response: {'uid': 'a51fb477-aaad-48b8-9a00-dedb2810a6b2', 'uploaded_at': '2025-12-11T22:41:15.996712', 'file_name': '01-10679-02.wav', 'file_size': 400686, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 12519, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:41:17,163 - speech_enhancement - INFO - Job ID obtained: a51fb477-aaad-48b8-9a00-dedb2810a6b2. Starting polling...
+2025-12-11 22:41:17,163 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/a51fb477-aaad-48b8-9a00-dedb2810a6b2/file
+2025-12-11 22:41:17,324 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:41:21,023 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:41:25,193 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-11 22:41:26,152 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/01-10679-02_enhanced.wav
+2025-12-11 22:41:26,152 - __main__ - INFO - ✓ Enhancement successful: 01-10679-02_enhanced.wav
+2025-12-11 22:41:26,152 - __main__ - INFO - 
+Enhancing 6/17: 01-12109-02.wav
+2025-12-11 22:41:28,029 - speech_enhancement - INFO - Server Response: {'uid': '7d4978c6-82ea-41c1-bfe7-55957b7c2d2b', 'uploaded_at': '2025-12-11T22:41:26.790549', 'file_name': '01-12109-02.wav', 'file_size': 382414, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 11948, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:41:28,029 - speech_enhancement - INFO - Job ID obtained: 7d4978c6-82ea-41c1-bfe7-55957b7c2d2b. Starting polling...
+2025-12-11 22:41:28,029 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/7d4978c6-82ea-41c1-bfe7-55957b7c2d2b/file
+2025-12-11 22:41:28,460 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:41:43,242 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-11 22:41:50,387 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/01-12109-02_enhanced.wav
+2025-12-11 22:41:50,387 - __main__ - INFO - ✓ Enhancement successful: 01-12109-02_enhanced.wav
+2025-12-11 22:41:50,387 - __main__ - INFO - 
+Enhancing 7/17: 02-12235-01.wav
+2025-12-11 22:41:51,783 - speech_enhancement - INFO - Server Response: {'uid': '377c8d4f-ff29-4629-a6d4-e956e64abf12', 'uploaded_at': '2025-12-11T22:41:50.980017', 'file_name': '02-12235-01.wav', 'file_size': 467758, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 14615, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:41:51,783 - speech_enhancement - INFO - Job ID obtained: 377c8d4f-ff29-4629-a6d4-e956e64abf12. Starting polling...
+2025-12-11 22:41:51,783 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/377c8d4f-ff29-4629-a6d4-e956e64abf12/file
+2025-12-11 22:41:51,965 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:41:55,336 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:41:58,944 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:42:02,935 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-11 22:42:03,743 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/02-12235-01_enhanced.wav
+2025-12-11 22:42:03,743 - __main__ - INFO - ✓ Enhancement successful: 02-12235-01_enhanced.wav
+2025-12-11 22:42:03,743 - __main__ - INFO - 
+Enhancing 8/17: 02-12280-01.wav
+2025-12-11 22:42:05,308 - speech_enhancement - INFO - Server Response: {'uid': 'a29f04c7-ea56-4aee-83af-f7eb07902e7b', 'uploaded_at': '2025-12-11T22:42:04.348288', 'file_name': '02-12280-01.wav', 'file_size': 491726, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 15364, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:42:05,308 - speech_enhancement - INFO - Job ID obtained: a29f04c7-ea56-4aee-83af-f7eb07902e7b. Starting polling...
+2025-12-11 22:42:05,308 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/a29f04c7-ea56-4aee-83af-f7eb07902e7b/file
+2025-12-11 22:42:05,517 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:42:08,923 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:42:12,339 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:42:16,517 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-11 22:42:17,413 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/02-12280-01_enhanced.wav
+2025-12-11 22:42:17,413 - __main__ - INFO - ✓ Enhancement successful: 02-12280-01_enhanced.wav
+2025-12-11 22:42:17,413 - __main__ - INFO - 
+Enhancing 9/17: 02-12317-01.wav
+2025-12-11 22:42:18,897 - speech_enhancement - INFO - Server Response: {'uid': '54356936-06a1-4891-846b-4217520ebb91', 'uploaded_at': '2025-12-11T22:42:18.160338', 'file_name': '02-12317-01.wav', 'file_size': 490062, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 15312, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:42:18,897 - speech_enhancement - INFO - Job ID obtained: 54356936-06a1-4891-846b-4217520ebb91. Starting polling...
+2025-12-11 22:42:18,897 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/54356936-06a1-4891-846b-4217520ebb91/file
+2025-12-11 22:42:19,033 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:42:22,441 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:42:25,790 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:42:29,920 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-11 22:42:30,654 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/02-12317-01_enhanced.wav
+2025-12-11 22:42:30,655 - __main__ - INFO - ✓ Enhancement successful: 02-12317-01_enhanced.wav
+2025-12-11 22:42:30,655 - __main__ - INFO - 
+Enhancing 10/17: 02-14267-01.wav
+2025-12-11 22:42:31,955 - speech_enhancement - INFO - Server Response: {'uid': 'f5a8c3cb-dbdd-4554-b946-e8520a657a94', 'uploaded_at': '2025-12-11T22:42:31.169089', 'file_name': '02-14267-01.wav', 'file_size': 383470, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 11981, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:42:31,955 - speech_enhancement - INFO - Job ID obtained: f5a8c3cb-dbdd-4554-b946-e8520a657a94. Starting polling...
+2025-12-11 22:42:31,955 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/f5a8c3cb-dbdd-4554-b946-e8520a657a94/file
+2025-12-11 22:42:32,127 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:42:35,480 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:42:39,847 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-11 22:42:40,689 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/02-14267-01_enhanced.wav
+2025-12-11 22:42:40,689 - __main__ - INFO - ✓ Enhancement successful: 02-14267-01_enhanced.wav
+2025-12-11 22:42:40,689 - __main__ - INFO - 
+Enhancing 11/17: 02-17793-01.wav
+2025-12-11 22:42:44,798 - speech_enhancement - INFO - Server Response: {'uid': '0540fa65-8157-41cb-b155-18ad3e954b75', 'uploaded_at': '2025-12-11T22:42:43.258860', 'file_name': '02-17793-01.wav', 'file_size': 386126, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 12064, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:42:44,798 - speech_enhancement - INFO - Job ID obtained: 0540fa65-8157-41cb-b155-18ad3e954b75. Starting polling...
+2025-12-11 22:42:44,798 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/0540fa65-8157-41cb-b155-18ad3e954b75/file
+2025-12-11 22:42:44,946 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:42:48,302 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:42:52,442 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-11 22:42:53,159 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/02-17793-01_enhanced.wav
+2025-12-11 22:42:53,159 - __main__ - INFO - ✓ Enhancement successful: 02-17793-01_enhanced.wav
+2025-12-11 22:42:53,159 - __main__ - INFO - 
+Enhancing 12/17: 02-18724-01.wav
+2025-12-11 22:42:54,864 - speech_enhancement - INFO - Server Response: {'uid': '4c0797ef-c16b-46a8-bc7f-93f73f6ad327', 'uploaded_at': '2025-12-11T22:42:53.871430', 'file_name': '02-18724-01.wav', 'file_size': 405934, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 12683, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:42:54,864 - speech_enhancement - INFO - Job ID obtained: 4c0797ef-c16b-46a8-bc7f-93f73f6ad327. Starting polling...
+2025-12-11 22:42:54,864 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/4c0797ef-c16b-46a8-bc7f-93f73f6ad327/file
+2025-12-11 22:42:55,067 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:42:58,544 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:43:02,515 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-11 22:43:03,539 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/02-18724-01_enhanced.wav
+2025-12-11 22:43:03,539 - __main__ - INFO - ✓ Enhancement successful: 02-18724-01_enhanced.wav
+2025-12-11 22:43:03,539 - __main__ - INFO - 
+Enhancing 13/17: 02-19188-01.wav
+2025-12-11 22:43:05,419 - speech_enhancement - INFO - Server Response: {'uid': 'd8d53794-1e2e-41be-87af-6dd9028a42f0', 'uploaded_at': '2025-12-11T22:43:04.242051', 'file_name': '02-19188-01.wav', 'file_size': 464270, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 14506, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:43:05,420 - speech_enhancement - INFO - Job ID obtained: d8d53794-1e2e-41be-87af-6dd9028a42f0. Starting polling...
+2025-12-11 22:43:05,420 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/d8d53794-1e2e-41be-87af-6dd9028a42f0/file
+2025-12-11 22:45:19,828 - speech_enhancement - WARNING - Polling status: 503 - Waiting...
+2025-12-11 22:45:24,001 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-11 22:45:25,061 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/02-19188-01_enhanced.wav
+2025-12-11 22:45:25,061 - __main__ - INFO - ✓ Enhancement successful: 02-19188-01_enhanced.wav
+2025-12-11 22:45:25,061 - __main__ - INFO - 
+Enhancing 14/17: 02-19776-01.wav
+2025-12-11 22:45:26,847 - speech_enhancement - INFO - Server Response: {'uid': '2a033da6-eea3-4314-a366-23f1ee62fe35', 'uploaded_at': '2025-12-11T22:45:25.789962', 'file_name': '02-19776-01.wav', 'file_size': 698638, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 21830, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:45:26,847 - speech_enhancement - INFO - Job ID obtained: 2a033da6-eea3-4314-a366-23f1ee62fe35. Starting polling...
+2025-12-11 22:45:26,847 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/2a033da6-eea3-4314-a366-23f1ee62fe35/file
+2025-12-11 22:45:26,995 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:45:30,415 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:45:33,838 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:45:37,232 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:45:40,610 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:45:44,144 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:45:47,751 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:45:51,953 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-11 22:45:52,890 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/02-19776-01_enhanced.wav
+2025-12-11 22:45:52,890 - __main__ - INFO - ✓ Enhancement successful: 02-19776-01_enhanced.wav
+2025-12-11 22:45:52,890 - __main__ - INFO - 
+Enhancing 15/17: 02-19803-01.wav
+2025-12-11 22:45:55,054 - speech_enhancement - INFO - Server Response: {'uid': '30178dc6-b455-41f0-99e1-41204620e6bc', 'uploaded_at': '2025-12-11T22:45:53.548139', 'file_name': '02-19803-01.wav', 'file_size': 491118, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 15345, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:45:55,054 - speech_enhancement - INFO - Job ID obtained: 30178dc6-b455-41f0-99e1-41204620e6bc. Starting polling...
+2025-12-11 22:45:55,054 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/30178dc6-b455-41f0-99e1-41204620e6bc/file
+2025-12-11 22:47:18,079 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-11 22:48:21,318 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/02-19803-01_enhanced.wav
+2025-12-11 22:48:21,318 - __main__ - INFO - ✓ Enhancement successful: 02-19803-01_enhanced.wav
+2025-12-11 22:48:21,318 - __main__ - INFO - 
+Enhancing 16/17: room-3BFXTjxBgFR7.ogg
+2025-12-11 22:48:23,409 - speech_enhancement - INFO - Server Response: {'uid': 'a76226b3-7093-4f3a-af0d-6017e03bc1ab', 'uploaded_at': '2025-12-11T22:48:21.992107', 'file_name': 'room-3bfxtjxbgfr7.ogg', 'file_size': 569749, 'audio_codec': 'Opus', 'video_codec': None, 'duration': 36707, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:48:23,409 - speech_enhancement - INFO - Job ID obtained: a76226b3-7093-4f3a-af0d-6017e03bc1ab. Starting polling...
+2025-12-11 22:48:23,409 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/a76226b3-7093-4f3a-af0d-6017e03bc1ab/file
+2025-12-11 22:48:23,544 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:48:27,023 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:48:30,420 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:48:34,006 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:48:37,422 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:48:40,817 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:48:44,451 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:48:47,832 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:48:51,221 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:48:54,623 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:48:58,720 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-11 22:48:59,616 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/room-3BFXTjxBgFR7_enhanced.wav
+2025-12-11 22:48:59,616 - __main__ - INFO - ✓ Enhancement successful: room-3BFXTjxBgFR7_enhanced.wav
+2025-12-11 22:48:59,616 - __main__ - INFO - 
+Enhancing 17/17: room-SbGzk8snLtK5.ogg
+2025-12-11 22:49:02,278 - speech_enhancement - INFO - Server Response: {'uid': '3e805130-b924-4a35-aba6-417ff907ae3f', 'uploaded_at': '2025-12-11T22:49:00.815422', 'file_name': 'room-sbgzk8snltk5.ogg', 'file_size': 8759457, 'audio_codec': 'Opus', 'video_codec': None, 'duration': 538907, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-11 22:49:02,278 - speech_enhancement - INFO - Job ID obtained: 3e805130-b924-4a35-aba6-417ff907ae3f. Starting polling...
+2025-12-11 22:49:02,278 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/3e805130-b924-4a35-aba6-417ff907ae3f/file
+2025-12-11 22:49:02,437 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-11 22:49:05,040 - __main__ - INFO - Pipeline interrupted by user
+2025-12-12 12:03:21,137 - __main__ - INFO - Initializing Speech Enhancement ASR Pipeline...
+2025-12-12 12:03:21,161 - speech_enhancement - INFO - SpeechEnhancer initialized (v2 Direct Poll)
+2025-12-12 12:03:21,161 - speech_enhancement - INFO - Endpoint: https://api.ai-coustics.io/v2/medias
+2025-12-12 12:03:21,161 - wer_calculator - INFO - WERCalculator initialized (case_sensitive=False)
+2025-12-12 12:03:21,161 - __main__ - INFO - Pipeline components initialized
+2025-12-12 12:03:21,161 - __main__ - INFO - 
+ CONFIGURATION
+    
+    PATHS:
+      Base Directory: /datadisk/POC/speech_enhanced_jigyansh
+      Audio Samples: /datadisk/POC/speech_enhanced_jigyansh/stable_money_audio
+      Enhanced Audio: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio
+      Results: /datadisk/POC/speech_enhanced_jigyansh/resultsstablemoney
+      Ground Truth: /datadisk/POC/speech_enhanced_jigyansh/stable_money_groundtruth
+    
+    SPEECH ENHANCEMENT:
+      Model: lark
+      Enhancement Level: 0.75
+    
+    ASR:
+      Model: nova-2
+      Sample Rate: 16000 Hz
+    
+    PROCESSING:
+      Batch Size: 5
+      Timeout: 300s
+      Max Retries: 3
+        
+2025-12-12 12:03:21,162 - __main__ - INFO - Found 5 audio files
+2025-12-12 12:03:21,162 - __main__ - INFO -   - the beatles.wav
+2025-12-12 12:03:21,162 - __main__ - INFO -   - cricket.wav
+2025-12-12 12:03:21,162 - __main__ - INFO -   - f1.wav
+2025-12-12 12:03:21,162 - __main__ - INFO -   - room-3BFXTjxBgFR7.ogg
+2025-12-12 12:03:21,162 - __main__ - INFO -   - room-SbGzk8snLtK5.ogg
+2025-12-12 12:03:21,163 - __main__ - INFO - Loaded 6 ground truth transcriptions
+2025-12-12 12:03:21,163 - __main__ - INFO - 
+======================================================================
+2025-12-12 12:03:21,163 - __main__ - INFO - STEP 1: BASELINE TRANSCRIPTION (Original Audio)
+2025-12-12 12:03:21,163 - __main__ - INFO - ======================================================================
+2025-12-12 12:03:21,163 - asr_pipeline - INFO - ASRPipeline initialized with model: nova-2
+2025-12-12 12:03:21,163 - asr_pipeline - INFO - Starting batch transcription of 5 files
+2025-12-12 12:03:21,163 - asr_pipeline - INFO - Processing 1/5: cricket.wav
+2025-12-12 12:03:21,163 - asr_pipeline - INFO - Transcribing: cricket.wav
+2025-12-12 12:03:22,428 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:03:22,450 - asr_pipeline - INFO - Transcription successful: 529 characters
+2025-12-12 12:03:22,951 - asr_pipeline - INFO - Processing 2/5: f1.wav
+2025-12-12 12:03:22,951 - asr_pipeline - INFO - Transcribing: f1.wav
+2025-12-12 12:03:24,599 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:03:24,618 - asr_pipeline - INFO - Transcription successful: 514 characters
+2025-12-12 12:03:25,119 - asr_pipeline - INFO - Processing 3/5: room-3BFXTjxBgFR7.ogg
+2025-12-12 12:03:25,119 - asr_pipeline - INFO - Transcribing: room-3BFXTjxBgFR7.ogg
+2025-12-12 12:03:25,895 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:03:25,901 - asr_pipeline - INFO - Transcription successful: 79 characters
+2025-12-12 12:03:26,402 - asr_pipeline - INFO - Processing 4/5: room-SbGzk8snLtK5.ogg
+2025-12-12 12:03:26,402 - asr_pipeline - INFO - Transcribing: room-SbGzk8snLtK5.ogg
+2025-12-12 12:03:28,667 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:03:28,912 - asr_pipeline - INFO - Transcription successful: 6720 characters
+2025-12-12 12:03:29,413 - asr_pipeline - INFO - Processing 5/5: the beatles.wav
+2025-12-12 12:03:29,413 - asr_pipeline - INFO - Transcribing: the beatles.wav
+2025-12-12 12:03:30,684 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:03:30,699 - asr_pipeline - INFO - Transcription successful: 449 characters
+2025-12-12 12:03:30,699 - asr_pipeline - INFO - Batch transcription complete
+2025-12-12 12:03:30,700 - asr_pipeline - INFO - Transcriptions saved to /datadisk/POC/speech_enhanced_jigyansh/resultsstablemoney/baseline_transcriptions.json
+2025-12-12 12:03:30,700 - __main__ - INFO - Baseline transcription complete: 5 files
+2025-12-12 12:03:30,700 - __main__ - INFO - 
+======================================================================
+2025-12-12 12:03:30,700 - __main__ - INFO - STEP 2: SPEECH ENHANCEMENT
+2025-12-12 12:03:30,700 - __main__ - INFO - ======================================================================
+2025-12-12 12:03:30,700 - __main__ - INFO - 
+Enhancing 1/5: cricket.wav
+2025-12-12 12:03:33,750 - speech_enhancement - INFO - Server Response: {'uid': '9be47a8d-bfc4-4052-9e25-acd6a8c9891a', 'uploaded_at': '2025-12-12T12:03:32.371266', 'file_name': 'cricket.wav', 'file_size': 8646734, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 45035, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-12 12:03:33,750 - speech_enhancement - INFO - Job ID obtained: 9be47a8d-bfc4-4052-9e25-acd6a8c9891a. Starting polling...
+2025-12-12 12:03:33,750 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/9be47a8d-bfc4-4052-9e25-acd6a8c9891a/file
+2025-12-12 12:03:34,202 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:03:37,560 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:03:41,082 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:03:44,488 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:03:48,059 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:03:52,387 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-12 12:03:53,300 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/cricket_enhanced.wav
+2025-12-12 12:03:53,300 - __main__ - INFO - ✓ Enhancement successful: cricket_enhanced.wav
+2025-12-12 12:03:53,300 - __main__ - INFO - 
+Enhancing 2/5: f1.wav
+2025-12-12 12:03:55,814 - speech_enhancement - INFO - Server Response: {'uid': '6355916a-b5d9-4e40-812e-5245e1a78685', 'uploaded_at': '2025-12-12T12:03:54.737251', 'file_name': 'f1.wav', 'file_size': 7856206, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 40917, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-12 12:03:55,815 - speech_enhancement - INFO - Job ID obtained: 6355916a-b5d9-4e40-812e-5245e1a78685. Starting polling...
+2025-12-12 12:03:55,815 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/6355916a-b5d9-4e40-812e-5245e1a78685/file
+2025-12-12 12:03:55,948 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:03:59,423 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:04:02,805 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:04:06,253 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:04:10,189 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-12 12:04:11,186 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/f1_enhanced.wav
+2025-12-12 12:04:11,186 - __main__ - INFO - ✓ Enhancement successful: f1_enhanced.wav
+2025-12-12 12:04:11,186 - __main__ - INFO - 
+Enhancing 3/5: room-3BFXTjxBgFR7.ogg
+2025-12-12 12:04:12,862 - speech_enhancement - INFO - Server Response: {'uid': '940e1354-41de-448e-a204-12566d2c3117', 'uploaded_at': '2025-12-12T12:04:11.870491', 'file_name': 'room-3bfxtjxbgfr7.ogg', 'file_size': 569749, 'audio_codec': 'Opus', 'video_codec': None, 'duration': 36707, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-12 12:04:12,862 - speech_enhancement - INFO - Job ID obtained: 940e1354-41de-448e-a204-12566d2c3117. Starting polling...
+2025-12-12 12:04:12,862 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/940e1354-41de-448e-a204-12566d2c3117/file
+2025-12-12 12:04:13,111 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:04:16,744 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:04:20,144 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:04:24,328 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-12 12:04:25,516 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/room-3BFXTjxBgFR7_enhanced.wav
+2025-12-12 12:04:25,516 - __main__ - INFO - ✓ Enhancement successful: room-3BFXTjxBgFR7_enhanced.wav
+2025-12-12 12:04:25,516 - __main__ - INFO - 
+Enhancing 4/5: room-SbGzk8snLtK5.ogg
+2025-12-12 12:04:27,118 - speech_enhancement - INFO - Server Response: {'detail': 'Not enough credits to process media, please check your subscription'}
+2025-12-12 12:04:27,118 - speech_enhancement - ERROR - Submit failed: 402 Client Error: Payment Required for url: https://api.ai-coustics.io/v2/medias
+2025-12-12 12:04:27,119 - speech_enhancement - ERROR - Error: Failed to submit job
+2025-12-12 12:04:27,119 - speech_enhancement - WARNING - Retrying in 2s...
+2025-12-12 12:04:30,108 - speech_enhancement - INFO - Server Response: {'detail': 'Not enough credits to process media, please check your subscription'}
+2025-12-12 12:04:30,108 - speech_enhancement - ERROR - Submit failed: 402 Client Error: Payment Required for url: https://api.ai-coustics.io/v2/medias
+2025-12-12 12:04:30,108 - speech_enhancement - ERROR - Error: Failed to submit job
+2025-12-12 12:04:30,108 - speech_enhancement - WARNING - Retrying in 2s...
+2025-12-12 12:04:33,198 - speech_enhancement - INFO - Server Response: {'detail': 'Not enough credits to process media, please check your subscription'}
+2025-12-12 12:04:33,198 - speech_enhancement - ERROR - Submit failed: 402 Client Error: Payment Required for url: https://api.ai-coustics.io/v2/medias
+2025-12-12 12:04:33,199 - speech_enhancement - ERROR - Error: Failed to submit job
+2025-12-12 12:04:33,199 - __main__ - ERROR - ✗ Enhancement failed: Failed to submit job
+2025-12-12 12:04:33,199 - __main__ - INFO - 
+Enhancing 5/5: the beatles.wav
+2025-12-12 12:04:34,935 - speech_enhancement - INFO - Server Response: {'uid': '8cb50d06-d766-4438-ae2e-e9160884c37e', 'uploaded_at': '2025-12-12T12:04:33.677172', 'file_name': 'the-beatles.wav', 'file_size': 8024142, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 41792, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-12 12:04:34,935 - speech_enhancement - INFO - Job ID obtained: 8cb50d06-d766-4438-ae2e-e9160884c37e. Starting polling...
+2025-12-12 12:04:34,935 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/8cb50d06-d766-4438-ae2e-e9160884c37e/file
+2025-12-12 12:04:35,127 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:04:38,704 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:04:42,178 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:04:45,989 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:04:50,318 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-12 12:04:51,252 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/the beatles_enhanced.wav
+2025-12-12 12:04:51,253 - __main__ - INFO - ✓ Enhancement successful: the beatles_enhanced.wav
+2025-12-12 12:04:51,253 - __main__ - INFO - 
+Speech enhancement complete: 4 files enhanced
+2025-12-12 12:04:51,253 - __main__ - INFO - 
+======================================================================
+2025-12-12 12:04:51,253 - __main__ - INFO - STEP 3: TRANSCRIPTION OF ENHANCED AUDIO
+2025-12-12 12:04:51,253 - __main__ - INFO - ======================================================================
+2025-12-12 12:04:51,253 - asr_pipeline - INFO - ASRPipeline initialized with model: nova-2
+2025-12-12 12:04:51,253 - asr_pipeline - INFO - Starting batch transcription of 4 files
+2025-12-12 12:04:51,253 - asr_pipeline - INFO - Processing 1/4: cricket_enhanced.wav
+2025-12-12 12:04:51,253 - asr_pipeline - INFO - Transcribing: cricket_enhanced.wav
+2025-12-12 12:04:52,269 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:04:52,289 - asr_pipeline - INFO - Transcription successful: 530 characters
+2025-12-12 12:04:52,790 - asr_pipeline - INFO - Processing 2/4: f1_enhanced.wav
+2025-12-12 12:04:52,790 - asr_pipeline - INFO - Transcribing: f1_enhanced.wav
+2025-12-12 12:04:53,795 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:04:53,812 - asr_pipeline - INFO - Transcription successful: 509 characters
+2025-12-12 12:04:54,313 - asr_pipeline - INFO - Processing 3/4: room-3BFXTjxBgFR7_enhanced.wav
+2025-12-12 12:04:54,313 - asr_pipeline - INFO - Transcribing: room-3BFXTjxBgFR7_enhanced.wav
+2025-12-12 12:04:55,133 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:04:55,138 - asr_pipeline - INFO - Transcription successful: 79 characters
+2025-12-12 12:04:55,639 - asr_pipeline - INFO - Processing 4/4: the beatles_enhanced.wav
+2025-12-12 12:04:55,639 - asr_pipeline - INFO - Transcribing: the beatles_enhanced.wav
+2025-12-12 12:04:56,614 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:04:56,632 - asr_pipeline - INFO - Transcription successful: 449 characters
+2025-12-12 12:04:56,632 - asr_pipeline - INFO - Batch transcription complete
+2025-12-12 12:04:56,633 - asr_pipeline - INFO - Transcriptions saved to /datadisk/POC/speech_enhanced_jigyansh/resultsstablemoney/enhanced_transcriptions.json
+2025-12-12 12:04:56,633 - __main__ - INFO - Enhanced transcription complete: 4 files
+2025-12-12 12:04:56,633 - __main__ - INFO - 
+======================================================================
+2025-12-12 12:04:56,633 - __main__ - INFO - STEP 4: WER CALCULATION
+2025-12-12 12:04:56,633 - __main__ - INFO - ======================================================================
+2025-12-12 12:04:56,633 - __main__ - INFO - 
+Calculating baseline WER...
+2025-12-12 12:04:56,633 - wer_calculator - INFO - Comparing transcriptions...
+2025-12-12 12:04:56,633 - wer_calculator - WARNING - No hypothesis found for stablemoneystablemoey-agent_0.5176398216513125
+2025-12-12 12:04:56,648 - __main__ - INFO - Baseline Average WER: 0.4032 (40.32%)
+2025-12-12 12:04:56,648 - __main__ - INFO - 
+Calculating enhanced WER...
+2025-12-12 12:04:56,648 - wer_calculator - INFO - Comparing transcriptions...
+2025-12-12 12:04:56,648 - wer_calculator - WARNING - No hypothesis found for stablemoneystablemoey-agent_0.5176398216513125
+2025-12-12 12:04:56,650 - wer_calculator - WARNING - No hypothesis found for room-SbGzk8snLtK5
+2025-12-12 12:04:56,650 - __main__ - INFO - Enhanced Average WER: 0.4673 (46.73%)
+2025-12-12 12:04:56,650 - __main__ - INFO - 
+Comparing baseline vs enhanced...
+2025-12-12 12:04:56,650 - __main__ - INFO - 
+======================================================================
+2025-12-12 12:04:56,650 - __main__ - INFO - STEP 5: GENERATING RESULTS
+2025-12-12 12:04:56,650 - __main__ - INFO - ======================================================================
+2025-12-12 12:04:56,652 - __main__ - ERROR - Error generating results: 'average_absolute_improvement_percentage'
+2025-12-12 12:04:56,652 - __main__ - INFO - 
+✓ Pipeline execution complete
+2025-12-12 12:04:56,652 - __main__ - INFO - Pipeline completed successfully
+2025-12-12 12:43:16,369 - __main__ - INFO - Initializing Speech Enhancement ASR Pipeline...
+2025-12-12 12:43:16,392 - speech_enhancement - INFO - SpeechEnhancer initialized (v2 Direct Poll)
+2025-12-12 12:43:16,392 - speech_enhancement - INFO - Endpoint: https://api.ai-coustics.io/v2/medias
+2025-12-12 12:43:16,392 - wer_calculator - INFO - WERCalculator initialized (case_sensitive=False)
+2025-12-12 12:43:16,392 - __main__ - INFO - Pipeline components initialized
+2025-12-12 12:43:16,392 - __main__ - INFO - 
+ CONFIGURATION
+    
+    PATHS:
+      Base Directory: /datadisk/POC/speech_enhanced_jigyansh
+      Audio Samples: /datadisk/POC/speech_enhanced_jigyansh/stable_money_audio
+      Enhanced Audio: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio
+      Results: /datadisk/POC/speech_enhanced_jigyansh/resultsstablemoney
+      Ground Truth: /datadisk/POC/speech_enhanced_jigyansh/stable_money_groundtruth
+    
+    SPEECH ENHANCEMENT:
+      Model: lark
+      Enhancement Level: 0.75
+    
+    ASR:
+      Model: nova-2
+      Sample Rate: 16000 Hz
+    
+    PROCESSING:
+      Batch Size: 5
+      Timeout: 300s
+      Max Retries: 3
+        
+2025-12-12 12:43:16,393 - __main__ - INFO - Found 5 audio files
+2025-12-12 12:43:16,393 - __main__ - INFO -   - the beatles.wav
+2025-12-12 12:43:16,393 - __main__ - INFO -   - cricket.wav
+2025-12-12 12:43:16,393 - __main__ - INFO -   - f1.wav
+2025-12-12 12:43:16,393 - __main__ - INFO -   - room-3BFXTjxBgFR7.ogg
+2025-12-12 12:43:16,393 - __main__ - INFO -   - room-SbGzk8snLtK5.ogg
+2025-12-12 12:43:16,393 - __main__ - INFO - Loaded 6 ground truth transcriptions
+2025-12-12 12:43:16,394 - __main__ - INFO - 
+======================================================================
+2025-12-12 12:43:16,394 - __main__ - INFO - STEP 1: BASELINE TRANSCRIPTION (Original Audio)
+2025-12-12 12:43:16,394 - __main__ - INFO - ======================================================================
+2025-12-12 12:43:16,394 - asr_pipeline - INFO - ASRPipeline initialized with model: nova-2
+2025-12-12 12:43:16,394 - asr_pipeline - INFO - Starting batch transcription of 5 files
+2025-12-12 12:43:16,394 - asr_pipeline - INFO - Processing 1/5: cricket.wav
+2025-12-12 12:43:16,394 - asr_pipeline - INFO - Transcribing: cricket.wav
+2025-12-12 12:43:17,623 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:43:17,645 - asr_pipeline - INFO - Transcription successful: 529 characters
+2025-12-12 12:43:18,146 - asr_pipeline - INFO - Processing 2/5: f1.wav
+2025-12-12 12:43:18,146 - asr_pipeline - INFO - Transcribing: f1.wav
+2025-12-12 12:43:19,279 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:43:19,298 - asr_pipeline - INFO - Transcription successful: 514 characters
+2025-12-12 12:43:19,798 - asr_pipeline - INFO - Processing 3/5: room-3BFXTjxBgFR7.ogg
+2025-12-12 12:43:19,799 - asr_pipeline - INFO - Transcribing: room-3BFXTjxBgFR7.ogg
+2025-12-12 12:43:20,645 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:43:20,652 - asr_pipeline - INFO - Transcription successful: 79 characters
+2025-12-12 12:43:21,152 - asr_pipeline - INFO - Processing 4/5: room-SbGzk8snLtK5.ogg
+2025-12-12 12:43:21,152 - asr_pipeline - INFO - Transcribing: room-SbGzk8snLtK5.ogg
+2025-12-12 12:43:23,332 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:43:23,572 - asr_pipeline - INFO - Transcription successful: 6720 characters
+2025-12-12 12:43:24,073 - asr_pipeline - INFO - Processing 5/5: the beatles.wav
+2025-12-12 12:43:24,073 - asr_pipeline - INFO - Transcribing: the beatles.wav
+2025-12-12 12:43:25,273 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:43:25,288 - asr_pipeline - INFO - Transcription successful: 449 characters
+2025-12-12 12:43:25,288 - asr_pipeline - INFO - Batch transcription complete
+2025-12-12 12:43:25,289 - asr_pipeline - INFO - Transcriptions saved to /datadisk/POC/speech_enhanced_jigyansh/resultsstablemoney/baseline_transcriptions.json
+2025-12-12 12:43:25,289 - __main__ - INFO - Baseline transcription complete: 5 files
+2025-12-12 12:43:25,289 - __main__ - INFO - 
+======================================================================
+2025-12-12 12:43:25,289 - __main__ - INFO - STEP 2: SPEECH ENHANCEMENT
+2025-12-12 12:43:25,289 - __main__ - INFO - ======================================================================
+2025-12-12 12:43:25,289 - __main__ - INFO - 
+Enhancing 1/5: cricket.wav
+2025-12-12 12:43:28,539 - speech_enhancement - INFO - Server Response: {'uid': 'e984f308-851a-4de4-a382-9e4a3daf7274', 'uploaded_at': '2025-12-12T12:43:27.070355', 'file_name': 'cricket.wav', 'file_size': 8646734, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 45035, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-12 12:43:28,539 - speech_enhancement - INFO - Job ID obtained: e984f308-851a-4de4-a382-9e4a3daf7274. Starting polling...
+2025-12-12 12:43:28,539 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/e984f308-851a-4de4-a382-9e4a3daf7274/file
+2025-12-12 12:43:28,671 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:43:32,230 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:43:35,572 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:43:39,083 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:43:42,590 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:43:45,939 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:43:49,818 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-12 12:43:50,840 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/cricket_enhanced.wav
+2025-12-12 12:43:50,841 - __main__ - INFO - ✓ Enhancement successful: cricket_enhanced.wav
+2025-12-12 12:43:50,841 - __main__ - INFO - 
+Enhancing 2/5: f1.wav
+2025-12-12 12:43:53,112 - speech_enhancement - INFO - Server Response: {'uid': 'f4fe014a-8887-4df8-85b1-ad5dac1b3314', 'uploaded_at': '2025-12-12T12:43:52.051967', 'file_name': 'f1.wav', 'file_size': 7856206, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 40917, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-12 12:43:53,113 - speech_enhancement - INFO - Job ID obtained: f4fe014a-8887-4df8-85b1-ad5dac1b3314. Starting polling...
+2025-12-12 12:43:53,113 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/f4fe014a-8887-4df8-85b1-ad5dac1b3314/file
+2025-12-12 12:43:53,309 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:43:56,846 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:44:00,423 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:44:04,020 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:44:07,420 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:44:11,290 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-12 12:44:12,277 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/f1_enhanced.wav
+2025-12-12 12:44:12,277 - __main__ - INFO - ✓ Enhancement successful: f1_enhanced.wav
+2025-12-12 12:44:12,277 - __main__ - INFO - 
+Enhancing 3/5: room-3BFXTjxBgFR7.ogg
+2025-12-12 12:44:14,595 - speech_enhancement - INFO - Server Response: {'uid': '8813f515-ca4d-48e5-98c7-7cf963d19742', 'uploaded_at': '2025-12-12T12:44:12.937524', 'file_name': 'room-3bfxtjxbgfr7.ogg', 'file_size': 569749, 'audio_codec': 'Opus', 'video_codec': None, 'duration': 36707, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-12 12:44:14,595 - speech_enhancement - INFO - Job ID obtained: 8813f515-ca4d-48e5-98c7-7cf963d19742. Starting polling...
+2025-12-12 12:44:14,595 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/8813f515-ca4d-48e5-98c7-7cf963d19742/file
+2025-12-12 12:44:14,807 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:44:18,277 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:44:21,920 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:44:25,428 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:44:29,720 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-12 12:44:31,117 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/room-3BFXTjxBgFR7_enhanced.wav
+2025-12-12 12:44:31,118 - __main__ - INFO - ✓ Enhancement successful: room-3BFXTjxBgFR7_enhanced.wav
+2025-12-12 12:44:31,118 - __main__ - INFO - 
+Enhancing 4/5: room-SbGzk8snLtK5.ogg
+2025-12-12 12:44:32,455 - speech_enhancement - INFO - Server Response: {'detail': 'Not enough credits to process media, please check your subscription'}
+2025-12-12 12:44:32,455 - speech_enhancement - ERROR - Submit failed: 402 Client Error: Payment Required for url: https://api.ai-coustics.io/v2/medias
+2025-12-12 12:44:32,456 - speech_enhancement - ERROR - Error: Failed to submit job
+2025-12-12 12:44:32,456 - speech_enhancement - WARNING - Retrying in 2s...
+2025-12-12 12:44:35,676 - speech_enhancement - INFO - Server Response: {'detail': 'Not enough credits to process media, please check your subscription'}
+2025-12-12 12:44:35,676 - speech_enhancement - ERROR - Submit failed: 402 Client Error: Payment Required for url: https://api.ai-coustics.io/v2/medias
+2025-12-12 12:44:35,678 - speech_enhancement - ERROR - Error: Failed to submit job
+2025-12-12 12:44:35,678 - speech_enhancement - WARNING - Retrying in 2s...
+2025-12-12 12:44:38,933 - speech_enhancement - INFO - Server Response: {'detail': 'Not enough credits to process media, please check your subscription'}
+2025-12-12 12:44:38,933 - speech_enhancement - ERROR - Submit failed: 402 Client Error: Payment Required for url: https://api.ai-coustics.io/v2/medias
+2025-12-12 12:44:38,933 - speech_enhancement - ERROR - Error: Failed to submit job
+2025-12-12 12:44:38,933 - __main__ - ERROR - ✗ Enhancement failed: Failed to submit job
+2025-12-12 12:44:38,933 - __main__ - INFO - 
+Enhancing 5/5: the beatles.wav
+2025-12-12 12:44:40,718 - speech_enhancement - INFO - Server Response: {'uid': '298465b7-21c5-4e6d-874b-1a4888c6a9b8', 'uploaded_at': '2025-12-12T12:44:39.552528', 'file_name': 'the-beatles.wav', 'file_size': 8024142, 'audio_codec': 'PCM', 'video_codec': None, 'duration': 41792, 'enhancement_level': 75, 'enhancement_model': 'LARK_V2', 'enhancement_status': 'PROCESSING', 'enhancement_params': {'loudness_target': -14, 'true_peak': -1}}
+2025-12-12 12:44:40,718 - speech_enhancement - INFO - Job ID obtained: 298465b7-21c5-4e6d-874b-1a4888c6a9b8. Starting polling...
+2025-12-12 12:44:40,718 - speech_enhancement - INFO - Polling download URL: https://api.ai-coustics.io/v2/medias/298465b7-21c5-4e6d-874b-1a4888c6a9b8/file
+2025-12-12 12:44:40,890 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:44:44,251 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:44:47,601 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:44:51,021 - speech_enhancement - WARNING - Polling status: 412 - Waiting...
+2025-12-12 12:44:54,921 - speech_enhancement - INFO - File is ready! Downloading...
+2025-12-12 12:44:56,118 - speech_enhancement - INFO - Saved to: /datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/the beatles_enhanced.wav
+2025-12-12 12:44:56,118 - __main__ - INFO - ✓ Enhancement successful: the beatles_enhanced.wav
+2025-12-12 12:44:56,118 - __main__ - INFO - 
+Speech enhancement complete: 4 files enhanced
+2025-12-12 12:44:56,118 - __main__ - INFO - 
+======================================================================
+2025-12-12 12:44:56,118 - __main__ - INFO - STEP 3: TRANSCRIPTION OF ENHANCED AUDIO
+2025-12-12 12:44:56,118 - __main__ - INFO - ======================================================================
+2025-12-12 12:44:56,119 - asr_pipeline - INFO - ASRPipeline initialized with model: nova-2
+2025-12-12 12:44:56,119 - asr_pipeline - INFO - Starting batch transcription of 4 files
+2025-12-12 12:44:56,119 - asr_pipeline - INFO - Processing 1/4: cricket_enhanced.wav
+2025-12-12 12:44:56,119 - asr_pipeline - INFO - Transcribing: cricket_enhanced.wav
+2025-12-12 12:44:57,084 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:44:57,104 - asr_pipeline - INFO - Transcription successful: 530 characters
+2025-12-12 12:44:57,605 - asr_pipeline - INFO - Processing 2/4: f1_enhanced.wav
+2025-12-12 12:44:57,605 - asr_pipeline - INFO - Transcribing: f1_enhanced.wav
+2025-12-12 12:44:58,634 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:44:58,652 - asr_pipeline - INFO - Transcription successful: 509 characters
+2025-12-12 12:44:59,152 - asr_pipeline - INFO - Processing 3/4: room-3BFXTjxBgFR7_enhanced.wav
+2025-12-12 12:44:59,153 - asr_pipeline - INFO - Transcribing: room-3BFXTjxBgFR7_enhanced.wav
+2025-12-12 12:45:00,036 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:45:00,041 - asr_pipeline - INFO - Transcription successful: 79 characters
+2025-12-12 12:45:00,542 - asr_pipeline - INFO - Processing 4/4: the beatles_enhanced.wav
+2025-12-12 12:45:00,542 - asr_pipeline - INFO - Transcribing: the beatles_enhanced.wav
+2025-12-12 12:45:01,414 - httpx - INFO - HTTP Request: POST https://api.deepgram.com/v1/listen?language=en&model=nova-2&profanity_filter=false&smart_format=true "HTTP/1.1 200 OK"
+2025-12-12 12:45:01,433 - asr_pipeline - INFO - Transcription successful: 449 characters
+2025-12-12 12:45:01,433 - asr_pipeline - INFO - Batch transcription complete
+2025-12-12 12:45:01,433 - asr_pipeline - INFO - Transcriptions saved to /datadisk/POC/speech_enhanced_jigyansh/resultsstablemoney/enhanced_transcriptions.json
+2025-12-12 12:45:01,433 - __main__ - INFO - Enhanced transcription complete: 4 files
+2025-12-12 12:45:01,433 - __main__ - INFO - 
+======================================================================
+2025-12-12 12:45:01,433 - __main__ - INFO - STEP 4: WER CALCULATION
+2025-12-12 12:45:01,434 - __main__ - INFO - ======================================================================
+2025-12-12 12:45:01,434 - __main__ - INFO - 
+Calculating baseline WER...
+2025-12-12 12:45:01,434 - wer_calculator - INFO - Comparing transcriptions...
+2025-12-12 12:45:01,434 - wer_calculator - WARNING - No hypothesis found for stablemoneystablemoey-agent_0.5176398216513125
+2025-12-12 12:45:01,442 - __main__ - INFO - Baseline Average WER: 0.4032 (40.32%)
+2025-12-12 12:45:01,442 - __main__ - INFO - 
+Calculating enhanced WER...
+2025-12-12 12:45:01,442 - wer_calculator - INFO - Comparing transcriptions...
+2025-12-12 12:45:01,442 - wer_calculator - WARNING - No hypothesis found for stablemoneystablemoey-agent_0.5176398216513125
+2025-12-12 12:45:01,443 - wer_calculator - WARNING - No hypothesis found for room-SbGzk8snLtK5
+2025-12-12 12:45:01,443 - __main__ - INFO - Enhanced Average WER: 0.4673 (46.73%)
+2025-12-12 12:45:01,444 - __main__ - INFO - 
+Comparing baseline vs enhanced...
+2025-12-12 12:45:01,444 - __main__ - INFO - 
+======================================================================
+2025-12-12 12:45:01,444 - __main__ - INFO - STEP 5: GENERATING RESULTS
+2025-12-12 12:45:01,444 - __main__ - INFO - ======================================================================
+2025-12-12 12:45:01,446 - __main__ - ERROR - Error generating results: 'average_absolute_improvement_percentage'
+2025-12-12 12:45:01,446 - __main__ - INFO - 
+✓ Pipeline execution complete
+2025-12-12 12:45:01,446 - __main__ - INFO - Pipeline completed successfully

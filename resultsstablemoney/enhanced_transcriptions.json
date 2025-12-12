@@ -1,0 +1,22 @@
+{
+  "cricket_enhanced.wav": {
+    "transcript": "Hi. So let me brief you about cricket. Modern cricket has evolved far beyond the days of gentle swing and village greens. Today, international cricket demands brutal precision. Bowlers weaponize speed and variation like algorithms and motion. And batters counter with innovations such as reverse ramps and different kind of three degree shots. With analytics, shaping strategy and t 20 leagues running like high budget tech startups, cricket is no longer just a sport. It's a global entertainment machine calibrated for intensity.",
+    "confidence": 0.98726547,
+    "file_path": "/datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/cricket_enhanced.wav"
+  },
+  "f1_enhanced.wav": {
+    "transcript": "Let's move forward upon to formula one. Formula one is essentially physics dressed up as warfare. Team spends hundreds of millions shaving milliseconds of a lap. Engineer sees aerodynamic perfection like monk seeking enlightenment, and drivers push their bodies through g forces. That would make a normal human blackout. Every race taken is a live experiment, strategy calls, tire degradation models, and split second decision turning raw horsepower into high speed test match at more than 300 miles per hour.",
+    "confidence": 0.9870629,
+    "file_path": "/datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/f1_enhanced.wav"
+  },
+  "room-3BFXTjxBgFR7_enhanced.wav": {
+    "transcript": "I am Monica from Stable Money Team. Am I taking to Nishankji? Stable Money Team",
+    "confidence": 0.9068532,
+    "file_path": "/datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/room-3BFXTjxBgFR7_enhanced.wav"
+  },
+  "the beatles_enhanced.wav": {
+    "transcript": "Hi. Hi. Wanna hear something about music? Well, let's talk about the Beatles. The Beatles didn't change the music. They revived the cultural operating system. All musicians from Liverpool that blended experimentation with irresistible melody, jumping from rock and roll to country. Their catalog still shapes modern music theory, production, techniques, and songwriting. Proof that creativity done right has a longer shelf life than any trend cycle.",
+    "confidence": 0.992821,
+    "file_path": "/datadisk/POC/speech_enhanced_jigyansh/stable_money_enhancedaudio/the beatles_enhanced.wav"
+  }
+}

@@ -1,0 +1,19 @@
+Customer: hello 
+Agent: good afternoon sir work india se <not audible 18-21>
+Customer:kahan se?
+Agent: work india se baat kar raha hu sir, work india mai aapne ek job post kiya hai na accountant ke liye kiya hai sir hai na?
+Customer: Kitna?
+Agent: accountant ke liye kiya hai na aapne job post?
+Customer:ha job ke liye, job requirement hai
+Agent: Hanji hiring ke liye dekh rahe hai na sir aap, kitna candidate ka requirement hai aapko?
+Customer: accountant ka hai 
+Agent:nahi nahi matlab aapko candidate cahiye na sir?aap hiring kar rahe hai na
+Customer:candidate nahi mai job dena chahta hu isliye woh direct de dega na 
+Agent: han ji
+Customer: isliye maine kar diya tha
+Agent:nahi matlab aapke paas job hai sir wahi bol rahe na 
+Customer:job ha mere paas job nahi mai job dhundh raha hu isliye
+Agent:acha aap job dhundh rahe hai sir haina ok ok ok, udhar phir aapko job ke liye dekhiye sir aapne hiring mai click kiye na isliye connect hua hai 
+Customer:sorry huh 
+Agent:thankyou dhanywad
+

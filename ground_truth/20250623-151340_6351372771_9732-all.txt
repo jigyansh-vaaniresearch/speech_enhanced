@@ -1,0 +1,19 @@
+20250623-151340_6351372771_9732-all
+Agent: Hello
+Customer : hello
+Agent:hi sir good afternoon
+Customer:ha good afternoon bolo
+Agent:sir mai workindia portal se champa baat kar rahi haoon
+Customer:haa 
+Agent: aapne ek workindia portal mai job post kiya tha bakery chef ke liye, toh kitna staff ka requirement hai sir
+Customer: hum log ko abhi ek hi staff ka requirement hai
+Agent: ek hi staff ka ok aur koi profile ka requirement hai yeh chod ke
+Customer: nahi bas wahi hai abhi toh
+Agent: ok sir aapko iss address par mil jayega,but sir hamare pass paid service available hai sir aapka subscription plan lene ke baad hi aapka profile jo hai active hoga sir
+Customer: ok, price kya rahegi hi aapka subscription ke liye
+Agent : 1 month ka hai 2350 rupees including gst 2 double 7 3
+Customer: okay aur isme service charge hogya aapka
+Agent: isme aapko data aur incoming call rahega candidate ki taraf se aur multiple job post kar sakte ho sir, abhi aap bakery chef daala hai, abhi bakery chef chod ke aur bhi koi post ka staff chahiye aap uske liye bhi job post kar sakte ho sir.
+Customer : ok abhi requirement nahi hai ma'am
+Agent :requirement aayega toh call kar lijiye sir
+

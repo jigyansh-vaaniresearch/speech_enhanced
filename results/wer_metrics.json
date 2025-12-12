@@ -1,0 +1,213 @@
+{
+  "baseline_wer": {
+    "20250620-113721_9585051999_9125-all": {
+      "ground_truth_raw": "Customer:Hello\nAgent :yes ma'am, good morning ma'am this side dhruv calling from work india ma'am. A",
+      "hypothesis_raw": "Hello? Yes, ma'am. Good morning, ma'am. This is calling from. Good morning. Are you interested in En",
+      "wer": 0.45384615384615384,
+      "cer": 0.2867540029112082,
+      "wer_percentage": "45.38%"
+    },
+    "20250621-124741_9404303721_9182-all": {
+      "ground_truth_raw": "Agent:hello \nCustomer:hello \nAgent:hanji namaste morning sir \nCustomer:boliye\nAgent:sir ji markush b",
+      "hypothesis_raw": "Hello? Hello? Candidates responses to interview, like, So may I have to take a test. Your hot list d",
+      "wer": 0.9658119658119658,
+      "cer": 0.9349328995526637,
+      "wer_percentage": "96.58%"
+    },
+    "20250623-151340_6351372771_9732-all": {
+      "ground_truth_raw": "20250623-151340_6351372771_9732-all\nAgent: Hello\nCustomer : hello\nAgent:hi sir good afternoon\nCustom",
+      "hypothesis_raw": "50 rupees, 2 double $7.03. Okay. Okay. Ma'am.",
+      "wer": 0.9736842105263158,
+      "cer": 0.9647058823529412,
+      "wer_percentage": "97.37%"
+    },
+    "20250620-105226_9211532489_9016-all": {
+      "ground_truth_raw": "Customer:hello \nAgent:good morning sir, mai veena bol rahi hu work india se\nCustomer:ji kahan se?\nAg",
+      "hypothesis_raw": "Sir, by name of Rohit, contact person. Uh-huh. Okay. Okay. Okay. Sure, sir. Okay. Okay. Thank you. T",
+      "wer": 0.8947368421052632,
+      "cer": 0.8510928961748634,
+      "wer_percentage": "89.47%"
+    },
+    "20250620-114536_9820151415_9231-all": {
+      "ground_truth_raw": "20250620-114536_9820151415_9231-all\nAgent: Hello, good morning sir . this is anubhav from work india",
+      "hypothesis_raw": "Hello? Good morning, sir. Sir, this is from Work India premium team, sir. Basically, I posted a job ",
+      "wer": 0.2557077625570776,
+      "cer": 0.20239190432382706,
+      "wer_percentage": "25.57%"
+    },
+    "20250621-101644_9762172690_9022-all": {
+      "ground_truth_raw": "Customer:hello\nAgent:hello good morning sir \nCustomer:good morning bolo \nAgent:sir sayyed baat kar r",
+      "hypothesis_raw": "Hello? Hello. Good morning, sir. Good morning. Sir, sir, sir, sir, work in your company, sir. In Gol",
+      "wer": 0.8495575221238938,
+      "cer": 0.7686567164179104,
+      "wer_percentage": "84.96%"
+    },
+    "20250621-120147_8128105971_9698-all": {
+      "ground_truth_raw": "Customer: hello \nAgent: good afternoon sir work india se <not audible 18-21>\nCustomer:kahan se?\nAgen",
+      "hypothesis_raw": "Hello? Good afternoon, sir. Accounting accountant job job requirement. Hiring candidate Accountant",
+      "wer": 0.9325153374233128,
+      "cer": 0.8875453446191052,
+      "wer_percentage": "93.25%"
+    },
+    "20250620-124448_9748471206_9016-all": {
+      "ground_truth_raw": "Customer: hello\nAgent: Good afternoon, ameena bol rahi hu workindia se.Sir aapne ek pest control tec",
+      "hypothesis_raw": "Hello? Good afternoon. Sir, next best control technician Okay, sir. Plan for this twenty third June ",
+      "wer": 0.917910447761194,
+      "cer": 0.85,
+      "wer_percentage": "91.79%"
+    },
+    "20250623-181838_9599914103_9736-all": {
+      "ground_truth_raw": "Customer:hello\nAgent:hello\nCustomer:hanji\nAgent:ji sir namaste lishtha baat kar rahi hu workindia po",
+      "hypothesis_raw": "Hello? Hello? But this is. Sir, inquiry",
+      "wer": 0.989100817438692,
+      "cer": 0.981313400961025,
+      "wer_percentage": "98.91%"
+    }
+  },
+  "baseline_aggregate": {
+    "total_files": 9,
+    "successful_files": 9,
+    "failed_files": 0,
+    "average_wer": 0.8036523399548743,
+    "average_wer_percentage": "80.37%",
+    "min_wer": 0.2557077625570776,
+    "max_wer": 0.989100817438692
+  },
+  "enhanced_wer": {
+    "20250620-113721_9585051999_9125-all": {
+      "ground_truth_raw": "Customer:Hello\nAgent :yes ma'am, good morning ma'am this side dhruv calling from work india ma'am. A",
+      "hypothesis_raw": "Hello? Yes, ma'am. Good morning, ma'am. I'm calling from. Good morning. Are you currently ma'am? Jus",
+      "wer": 0.49230769230769234,
+      "cer": 0.34788937409024745,
+      "wer_percentage": "49.23%"
+    },
+    "20250621-124741_9404303721_9182-all": {
+      "ground_truth_raw": "Agent:hello \nCustomer:hello \nAgent:hanji namaste morning sir \nCustomer:boliye\nAgent:sir ji markush b",
+      "hypothesis_raw": "Hello? Hello? Okay. Candidates responses to interview, like, serious regarding, like, Okay. Okay. Ho",
+      "wer": 0.9572649572649573,
+      "cer": 0.9117527450183002,
+      "wer_percentage": "95.73%"
+    },
+    "20250623-151340_6351372771_9732-all": {
+      "ground_truth_raw": "20250623-151340_6351372771_9732-all\nAgent: Hello\nCustomer : hello\nAgent:hi sir good afternoon\nCustom",
+      "hypothesis_raw": "Sir. One month, sir, 2,350 rupees, dispute GST two double seven fee. Okay.",
+      "wer": 0.9631578947368421,
+      "cer": 0.9382352941176471,
+      "wer_percentage": "96.32%"
+    },
+    "20250620-105226_9211532489_9016-all": {
+      "ground_truth_raw": "Customer:hello \nAgent:good morning sir, mai veena bol rahi hu work india se\nCustomer:ji kahan se?\nAg",
+      "hypothesis_raw": "Good morning, sir. Sir, by name of contact person. Uh-huh. Okay. Okay. Okay. Sure, sir. Okay. Okay. ",
+      "wer": 0.9144736842105263,
+      "cer": 0.8169398907103825,
+      "wer_percentage": "91.45%"
+    },
+    "20250620-114536_9820151415_9231-all": {
+      "ground_truth_raw": "20250620-114536_9820151415_9231-all\nAgent: Hello, good morning sir . this is anubhav from work india",
+      "hypothesis_raw": "Hello? Good morning, sir. Sir, this is from working the premium team. Sir, basically, you have poste",
+      "wer": 0.2511415525114155,
+      "cer": 0.20883164673413063,
+      "wer_percentage": "25.11%"
+    },
+    "20250621-101644_9762172690_9022-all": {
+      "ground_truth_raw": "Customer:hello\nAgent:hello good morning sir \nCustomer:good morning bolo \nAgent:sir sayyed baat kar r",
+      "hypothesis_raw": "Hello? Hello. Good morning, sir. Good morning. Sir, sir, you're back. I worked in your company, sir.",
+      "wer": 0.8716814159292036,
+      "cer": 0.7893864013266998,
+      "wer_percentage": "87.17%"
+    },
+    "20250621-120147_8128105971_9698-all": {
+      "ground_truth_raw": "Customer: hello \nAgent: good afternoon sir work india se <not audible 18-21>\nCustomer:kahan se?\nAgen",
+      "hypothesis_raw": "Hello? Good afternoon, sir. Accounting accountant",
+      "wer": 0.9693251533742331,
+      "cer": 0.9443772672309553,
+      "wer_percentage": "96.93%"
+    },
+    "20250620-124448_9748471206_9016-all": {
+      "ground_truth_raw": "Customer: hello\nAgent: Good afternoon, ameena bol rahi hu workindia se.Sir aapne ek pest control tec",
+      "hypothesis_raw": "Hello? Good afternoon. Okay. Our data will be shipped only for here. Unlock AI 200 data. Sir, Sir, b",
+      "wer": 0.9328358208955224,
+      "cer": 0.8568181818181818,
+      "wer_percentage": "93.28%"
+    },
+    "20250623-181838_9599914103_9736-all": {
+      "ground_truth_raw": "Customer:hello\nAgent:hello\nCustomer:hanji\nAgent:ji sir namaste lishtha baat kar rahi hu workindia po",
+      "hypothesis_raw": "Hello? Hello? Madam, system",
+      "wer": 0.989100817438692,
+      "cer": 0.98718633208756,
+      "wer_percentage": "98.91%"
+    }
+  },
+  "enhanced_aggregate": {
+    "total_files": 9,
+    "successful_files": 9,
+    "failed_files": 0,
+    "average_wer": 0.8156987765187872,
+    "average_wer_percentage": "81.57%",
+    "min_wer": 0.2511415525114155,
+    "max_wer": 0.989100817438692
+  },
+  "comparison": {
+    "files": {
+      "20250620-113721_9585051999_9125-all": {
+        "baseline_wer": 0.45384615384615384,
+        "enhanced_wer": 0.49230769230769234,
+        "absolute_improvement": -0.03846153846153849,
+        "improved": false
+      },
+      "20250621-124741_9404303721_9182-all": {
+        "baseline_wer": 0.9658119658119658,
+        "enhanced_wer": 0.9572649572649573,
+        "absolute_improvement": 0.008547008547008517,
+        "improved": true
+      },
+      "20250623-151340_6351372771_9732-all": {
+        "baseline_wer": 0.9736842105263158,
+        "enhanced_wer": 0.9631578947368421,
+        "absolute_improvement": 0.010526315789473717,
+        "improved": true
+      },
+      "20250620-105226_9211532489_9016-all": {
+        "baseline_wer": 0.8947368421052632,
+        "enhanced_wer": 0.9144736842105263,
+        "absolute_improvement": -0.019736842105263164,
+        "improved": false
+      },
+      "20250620-114536_9820151415_9231-all": {
+        "baseline_wer": 0.2557077625570776,
+        "enhanced_wer": 0.2511415525114155,
+        "absolute_improvement": 0.0045662100456621,
+        "improved": true
+      },
+      "20250621-101644_9762172690_9022-all": {
+        "baseline_wer": 0.8495575221238938,
+        "enhanced_wer": 0.8716814159292036,
+        "absolute_improvement": -0.02212389380530977,
+        "improved": false
+      },
+      "20250621-120147_8128105971_9698-all": {
+        "baseline_wer": 0.9325153374233128,
+        "enhanced_wer": 0.9693251533742331,
+        "absolute_improvement": -0.036809815950920255,
+        "improved": false
+      },
+      "20250620-124448_9748471206_9016-all": {
+        "baseline_wer": 0.917910447761194,
+        "enhanced_wer": 0.9328358208955224,
+        "absolute_improvement": -0.014925373134328401,
+        "improved": false
+      },
+      "20250623-181838_9599914103_9736-all": {
+        "baseline_wer": 0.989100817438692,
+        "enhanced_wer": 0.989100817438692,
+        "absolute_improvement": 0.0,
+        "improved": false
+      }
+    },
+    "aggregate": {
+      "average_absolute_improvement": -0.012046436563912861,
+      "files_improved": 3,
+      "total_files": 9
+    }
+  }
+}
